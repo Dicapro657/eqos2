@@ -1,158 +1,234 @@
-/* Genel Stil Resetleme (Binance Dark Mode) */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+    --bg: #0b0f17;
+    --panel: rgba(255, 255, 255, 0.04);
+    --panel-strong: rgba(255, 255, 255, 0.08);
+    --text: #f5f7fb;
+    --muted: #a8b0c3;
+    --accent: #f0b90b;
+    --accent-2: #6c9eff;
+    --border: rgba(255, 255, 255, 0.08);
+    --success: #51d8a4;
+    --error: #ff7b7b;
+}
+
+* { box-sizing: border-box; }
+
 body {
     margin: 0;
     padding: 0;
-    font-family: 'Inter', sans-serif; 
-    color: #f0f0f0; 
-    transition: background-color 0.5s;
-    
-    background-image: url('/main_background.jpg'); 
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-attachment: fixed; 
-    background-color: #1a1a1a; 
-}
-
-/* Ana Konteyner (Merkez Alanı) */
-.container {
-    max-width: 1200px; 
-    margin: 0 auto;
-    padding: 20px;
-    background-color: transparent; 
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    color: var(--text);
+    background: radial-gradient(circle at 20% 20%, rgba(240, 185, 11, 0.08), transparent 35%),
+                radial-gradient(circle at 80% 0%, rgba(108, 158, 255, 0.1), transparent 35%),
+                linear-gradient(135deg, #05070c 0%, #0b1020 100%);
     min-height: 100vh;
 }
 
-/* --- HEADER VE LOGO STİLLERİ --- */
+a { color: inherit; }
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px;
+    min-height: 100vh;
+}
+
+/* HEADER */
 .header-container {
-    background-color: #1f1f1f; 
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
-    padding: 10px 20px;
-    border-radius: 8px;
-    margin-bottom: 30px;
+    background: linear-gradient(120deg, rgba(240, 185, 11, 0.1), rgba(108, 158, 255, 0.1));
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.35);
 }
-.header-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-.site-logo {
-    height: 35px; 
-    width: auto;
-    cursor: pointer; 
-}
-.navbar-tabs {
-    display: flex;
-    padding: 10px 0;
-}
+.header-container.compact { margin-bottom: 16px; }
+.header-top { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.brand-mark { display: flex; align-items: center; gap: 12px; }
+.brand-subtitle { margin: 0; color: var(--muted); font-size: 13px; letter-spacing: 0.5px; }
+.site-logo { height: 40px; width: auto; cursor: pointer; }
+.link-group { display: flex; gap: 12px; }
+
+.navbar-tabs { display: flex; padding: 8px 0; gap: 8px; }
 .tab-button {
-    padding: 10px 18px !important;
-    border-radius: 4px;
-    border: none;
+    padding: 10px 16px !important;
+    border-radius: 10px;
+    border: 1px solid var(--border);
     background-color: transparent;
-    color: #999;
-    font-size: 14px;
-    margin-right: 10px;
+    color: var(--muted);
+    font-weight: 600;
+    transition: all 0.2s ease;
 }
 .tab-button.active {
-    background-color: #333;
-    color: #f0b90b; 
-    font-weight: 700;
+    background: linear-gradient(120deg, rgba(240, 185, 11, 0.18), rgba(108, 158, 255, 0.2));
+    color: var(--text);
+    border-color: rgba(240, 185, 11, 0.6);
 }
+.tab-row { display: flex; gap: 10px; margin-bottom: 14px; }
 
-/* Buton Temel Stili */
-button {
-    cursor: pointer;
-    border-radius: 4px;
-    font-weight: 600;
-    transition: background-color 0.2s, transform 0.1s, box-shadow 0.2s;
-    border: none;
-    padding: 10px 20px;
-    font-size: 14px;
-    
-    background-color: #333333; 
-    color: #f0f0f0; 
-}
-button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
-    background-color: #444444; 
-}
-
-/* Ana Buton (Connect Wallet) */
+/* BUTTONS */
+button { cursor: pointer; border-radius: 10px; font-weight: 700; border: none; }
+button:hover { transform: translateY(-1px); }
 .btn-primary {
-    background-color: #f0b90b; 
-    color: #1a1a1a;
+    background: linear-gradient(120deg, #f0b90b, #f7d154);
+    color: #0b0f17;
+    padding: 12px 18px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(240, 185, 11, 0.3);
+    border: 1px solid rgba(240, 185, 11, 0.35);
+    text-decoration: none;
 }
-.btn-primary:hover {
-    background-color: #e0ac0a;
+.btn-primary:hover { box-shadow: 0 14px 40px rgba(240, 185, 11, 0.38); }
+.ghost-btn {
+    padding: 12px 18px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    color: var(--text);
+    background: rgba(255,255,255,0.05);
+    text-decoration: none;
+    transition: all 0.2s ease;
 }
-
-/* Boost/Donate Butonları (Görsel Destekli) */
-.action-button {
-    display: flex;
-    align-items: center; 
-    gap: 10px; 
-    padding: 12px 25px;
-    font-size: 16px;
-    font-weight: bold;
-    border-radius: 25px;
-}
-
-.button-icon {
-    filter: invert(1); 
-    width: 20px; 
-    height: 20px;
-}
-
-.btn-boost {
-    background-color: #ff9800; 
-    color: white;
-}
-.btn-donate {
-    background-color: #00bcd4; 
-    color: white;
-}
-
+.ghost-btn:hover { border-color: rgba(240, 185, 11, 0.5); color: #fff; }
 .btn-follow {
-    background-color: #2a2a2a; 
-    color: #f0f0f0;
-    border: 1px solid #444; 
-    padding: 8px 15px; 
+    background-color: #161b27;
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 10px 16px;
     font-size: 13px;
 }
-.btn-follow:hover {
-    background-color: #3a3a3a;
+
+/* CARDS */
+.glass-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.35);
+    backdrop-filter: blur(8px);
 }
-/* --- YENİ SOSYAL MEDYA BUTON STİLLERİ --- */
-.social-links {
-    display: flex;
-    justify-content: center;
-    gap: 20px;
+.card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.accent-chip {
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(108, 158, 255, 0.12);
+    color: var(--accent-2);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    border: 1px solid rgba(108, 158, 255, 0.4);
 }
+.accent-chip.gold { background: rgba(240, 185, 11, 0.15); color: #f0b90b; border-color: rgba(240, 185, 11, 0.6); }
+.accent-chip.emerald { background: rgba(81, 216, 164, 0.12); color: #51d8a4; border-color: rgba(81, 216, 164, 0.45); }
+
+.subtle-text { color: var(--muted); }
+.divider { height: 1px; background: var(--border); margin: 14px 0; }
+
+/* HERO */
+.landing-shell { display: flex; flex-direction: column; gap: 20px; }
+.hero-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; align-items: center; }
+.hero-left { display: flex; flex-direction: column; gap: 16px; }
+.hero-right { display: flex; justify-content: flex-end; }
+.hero-badge { color: var(--muted); letter-spacing: 1px; font-size: 12px; text-transform: uppercase; }
+.hero-title { font-size: 38px; margin: 0; line-height: 1.1; }
+.hero-description { color: var(--muted); font-size: 16px; margin: 0; max-width: 520px; }
+.hero-actions { display: flex; gap: 12px; align-items: center; }
+.hero-btn { font-size: 16px; }
+.hero-tags, .hero-tags .pill { display: flex; gap: 10px; flex-wrap: wrap; }
+.pill {
+    padding: 8px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text);
+    border: 1px solid var(--border);
+    font-weight: 600;
+}
+.spotlight-card { width: 100%; }
+.hero-logo { width: 160px; height: auto; margin-bottom: 12px; }
+
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+.stat-pill {
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.03);
+}
+.stat-pill .label { display: block; color: var(--muted); font-size: 12px; margin-bottom: 4px; }
+
+.feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.feature-card h4 { margin: 0 0 6px 0; }
+.feature-card p { margin: 0; color: var(--muted); }
+.feature-icon { font-size: 28px; margin-bottom: 8px; }
+
+.whitepaper-card p { color: var(--muted); line-height: 1.6; }
+.highlight-quote { background: rgba(240, 185, 11, 0.08); padding: 14px; border-radius: 12px; border: 1px solid rgba(240, 185, 11, 0.3); }
+
+.callout {
+    border-radius: 12px;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    background: var(--panel-strong);
+    color: var(--text);
+}
+.callout.warning { border-color: rgba(255, 123, 123, 0.5); background: rgba(255, 123, 123, 0.08); }
+.callout.gradient { background: linear-gradient(120deg, rgba(240, 185, 11, 0.18), rgba(108, 158, 255, 0.18)); border-color: rgba(240,185,11,0.45); }
+
+.dashboard-hero { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.connected-shell { display: flex; flex-direction: column; gap: 12px; }
+.tab-row { border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+
+/* PROFILE */
+.profile-view h2 { margin-top: 0; }
+.profile-stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 14px; }
+.stat-card { background: rgba(255, 255, 255, 0.04); padding: 12px; border-radius: 12px; border: 1px solid var(--border); }
+.stat-title { color: var(--muted); font-size: 13px; }
+.stat-value { display: block; font-size: 18px; margin-top: 4px; }
+.button-icon { filter: invert(1); width: 20px; height: 20px; }
+.btn-boost { background-color: #ff9800; color: white; }
+.btn-donate { background-color: #00bcd4; color: white; }
+
+/* SOCIAL FOOTER */
+.social-footer-container { text-align: center; margin: 30px 0 10px; padding: 18px; border: 1px solid var(--border); border-radius: 14px; background: var(--panel); }
+.social-footer-container h3 { margin-top: 0; }
+.social-links { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
 .social-media-button {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 8px 20px;
-    border-radius: 8px;
+    padding: 10px 18px;
+    border-radius: 12px;
     font-weight: 700;
     text-decoration: none;
     transition: all 0.2s;
+    color: #fff;
 }
+.btn-telegram { background: linear-gradient(120deg, #1c9bef, #38bdf8); }
+.btn-x-twitter { background: linear-gradient(120deg, #111, #333); border: 1px solid #333; }
+.footer-meta { margin-top: 10px; color: var(--muted); font-size: 12px; }
 
-.btn-telegram {
-    background-color: #0088CC; /* Telegram Mavi */
-    color: white;
-}
-.btn-x-twitter {
-    background-color: #1DA1F2; /* X/Twitter Mavi */
-    color: white;
-}
-.social-media-icon {
-    width: 18px;
-    height: 18px;
-    filter: invert(0); /* Normal renkli ikonlar için */
-}
+/* PRESALE */
+.presale-shell { display: flex; flex-direction: column; gap: 16px; }
+.presale-hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; align-items: center; }
+.hero-copy h1 { margin: 6px 0; font-size: 32px; }
+.hero-copy p { margin: 0; color: var(--muted); line-height: 1.6; }
+.hero-visual { display: flex; justify-content: flex-end; }
+.presale-banner { width: 100%; border-radius: 16px; border: 1px solid var(--border); box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+.presale-layout { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
+.presale-card h2 { margin: 0; }
+.presale-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.metric { padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: rgba(255,255,255,0.04); }
+.metric .label { color: var(--muted); font-size: 12px; }
+.input-control { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: rgba(0,0,0,0.35); color: var(--text); font-size: 15px; }
+.full-width { width: 100%; margin-top: 10px; padding: 14px; }
+.status-text { margin-top: 10px; font-weight: 700; }
+.status-text.success { color: var(--success); }
+.status-text.error { color: var(--error); }
+.list-checks { padding-left: 18px; color: var(--muted); line-height: 1.6; }
+.list-checks li { margin-bottom: 6px; }
 
-/* --- YENİ STAT KARTLARI STİLLERİ --- */
-/* ... Diğer stiller ... */
+@media (max-width: 640px) {
+    .hero-actions { flex-direction: column; align-items: flex-start; }
+    .header-top { flex-direction: column; align-items: flex-start; }
+    .dashboard-hero { flex-direction: column; align-items: flex-start; }
+}
