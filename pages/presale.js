@@ -1,24 +1,32 @@
 import React, { useState } from 'react';
 import { ethers } from 'ethers';
 import Link from 'next/link';
-import { fetchBnbPrice } from '../hooks/useWeb3'; 
+import { fetchBnbPrice } from '../hooks/useWeb3';
 
 const API_BASE_URL = 'http://localhost:3001';
-const RECEIVER_WALLET = '0xAb5801a7D398351b8bE11C439e05C5B3259aeC9B'; 
-const USD_RATE = 1.0; 
+const RECEIVER_WALLET = '0xAb5801a7D398351b8bE11C439e05C5B3259aeC9B';
+const USD_RATE = 1.0;
 
 const Header = () => (
-    <div style={{ display: 'flex', justifyContent: 'space-between', padding: '15px 0', borderBottom: '2px solid #3f51b5' }}>
-        <h1 className="header-title" style={{ margin: 0, fontSize: '24px' }}>EQosChain</h1>
-        <div style={{ display: 'flex', gap: '20px', alignItems: 'center' }}>
-            <Link href="/" style={{ textDecoration: 'none', color: '#333', fontSize: '14px' }}>Walletverse</Link>
-            <Link href="/presale" style={{ textDecoration: 'none', color: '#333', fontSize: '14px' }}>EQOS Coin Presale</Link>
+    <div className="header-container compact">
+        <div className="header-top">
+            <div className="brand-mark">
+                <img src="/eqoschain_logo.png" alt="EQOSChain" className="site-logo" />
+                <div>
+                    <p className="brand-subtitle">EQOS Presale</p>
+                    <strong>Wallet-First Ecosystem</strong>
+                </div>
+            </div>
+            <div className="link-group">
+                <Link href="/" className="ghost-btn">Walletverse</Link>
+                <Link href="/presale" className="btn-primary">Presale</Link>
+            </div>
         </div>
     </div>
 );
 
 const Presale = () => {
-    const [amount, setAmount] = useState(10); 
+    const [amount, setAmount] = useState(10);
     const [status, setStatus] = useState('');
 
     const handlePresaleBuy = async () => {
@@ -28,19 +36,19 @@ const Presale = () => {
         setStatus("Processing Presale purchase...");
         try {
             const requiredUSD = amount * USD_RATE;
-            const bnbPrice = await fetchBnbPrice(); 
-            const bnbAmount = requiredUSD / bnbPrice; 
+            const bnbPrice = await fetchBnbPrice();
+            const bnbAmount = requiredUSD / bnbPrice;
 
             const provider = new ethers.BrowserProvider(window.ethereum);
             const signer = await provider.getSigner();
 
             const tx = await signer.sendTransaction({
                 to: RECEIVER_WALLET,
-                value: ethers.parseEther(bnbAmount.toFixed(8)), 
+                value: ethers.parseEther(bnbAmount.toFixed(8)),
             });
 
             setStatus(`Transaction sent for $${requiredUSD.toFixed(2)}. Waiting confirmation...`);
-            await tx.wait(); 
+            await tx.wait();
 
             const buyerAddress = await signer.getAddress();
             await fetch(`${API_BASE_URL}/api/wallet/presale/track`, {
@@ -57,44 +65,84 @@ const Presale = () => {
     };
 
     return (
-        <div className="container">
+        <div className="container presale-shell">
             <Header />
 
-            <div style={{ marginTop: '40px', padding: '30px', border: '2px solid #3f51b5', borderRadius: '8px', backgroundColor: '#eef1f6' }}>
-                <h2 style={{ color: '#3f51b5', fontSize: '22px' }}>EQOS COIN PRESALE</h2>
-                <p style={{ fontSize: '16px' }}>
-                    Welcome to the pre-sale round. Secure your EQOS tokens at the initial price before the public launch.
-                </p>
-                <div style={{ borderBottom: '1px solid #ddd', padding: '15px 0', marginBottom: '15px' }}>
-                    <p><strong>Rate:</strong> 1 EQOS = 1 USD</p>
-                    <p><strong>Network:</strong> Binance Smart Chain (BSC) - BNB accepted.</p>
-                    <p><strong>Minimum Purchase:</strong> 1 EQOS</p>
+            <div className="presale-hero">
+                <div className="hero-copy">
+                    <div className="accent-chip">Presale Live</div>
+                    <h1>Claim your EQOS allocation before the crowd.</h1>
+                    <p>Secure early tokens, lock in the $1 EQOS rate, and fuel the wallet-powered hype cycle.</p>
+                    <div className="hero-tags">
+                        <span className="pill">BSC Network</span>
+                        <span className="pill">BNB Payments</span>
+                        <span className="pill">Killer UI</span>
+                    </div>
+                </div>
+                <div className="hero-visual">
+                    <img src="/presale_banner.jpg" alt="Presale" className="presale-banner" />
+                </div>
+            </div>
+
+            <div className="presale-layout">
+                <div className="glass-card presale-card">
+                    <div className="card-header">
+                        <div className="accent-chip gold">Purchase</div>
+                        <h2>EQOS COIN PRESALE</h2>
+                    </div>
+                    <p className="subtle-text">
+                        Welcome to the pre-sale round. Secure your EQOS tokens at the initial price before the public launch.
+                    </p>
+                    <div className="divider" />
+                    <div className="presale-metrics">
+                        <div className="metric">
+                            <span className="label">Rate</span>
+                            <strong>1 EQOS = 1 USD</strong>
+                        </div>
+                        <div className="metric">
+                            <span className="label">Network</span>
+                            <strong>BSC · BNB</strong>
+                        </div>
+                        <div className="metric">
+                            <span className="label">Minimum</span>
+                            <strong>1 EQOS</strong>
+                        </div>
+                    </div>
+
+                    <h4>Purchase EQOS Tokens</h4>
+                    <input
+                        type="number"
+                        placeholder="EQOS Amount (Min 1)"
+                        value={amount}
+                        onChange={(e) => setAmount(parseFloat(e.target.value) || 0)}
+                        min={1}
+                        className="input-control"
+                    />
+                    <p className="subtle-text">You will pay: ${amount.toFixed(2)} USD equivalent in BNB.</p>
+                    <button
+                        onClick={handlePresaleBuy}
+                        className="btn-primary full-width"
+                    >
+                        BUY NOW ({amount} EQOS)
+                    </button>
+                    {status && <p className={`status-text ${status.includes('Success') ? 'success' : 'error'}`}>{status}</p>}
                 </div>
 
-                <h4>Purchase EQOS Tokens</h4>
-                <input
-                    type="number"
-                    placeholder="EQOS Amount (Min 1)"
-                    value={amount}
-                    onChange={(e) => setAmount(parseFloat(e.target.value) || 0)}
-                    min={1}
-                    style={{ width: '100%', padding: '10px', margin: '10px 0', boxSizing: 'border-box', fontSize: '14px' }}
-                />
-                <p style={{ fontSize: '14px', color: '#555' }}>
-                    You will pay: ${amount.toFixed(2)} USD equivalent in BNB.
-                </p>
-                <button 
-                    onClick={handlePresaleBuy} 
-                    className="btn-primary"
-                    style={{ 
-                        padding: '12px 20px', 
-                        width: '100%',
-                        fontSize: '16px'
-                    }}
-                >
-                    BUY NOW ({amount} EQOS)
-                </button>
-                {status && <p style={{ color: status.includes('Success') ? 'green' : 'red', marginTop: '10px', fontSize: '14px' }}>{status}</p>}
+                <div className="glass-card info-card">
+                    <div className="card-header">
+                        <div className="accent-chip">Why EQOS</div>
+                        <h3>Wallet-centric hype, professional polish.</h3>
+                    </div>
+                    <ul className="list-checks">
+                        <li>Wallet-first reputation layer with boosts and donations.</li>
+                        <li>Referral rewards and social proof baked into every action.</li>
+                        <li>Calibrated for BSC with streamlined WalletConnect + MetaMask flows.</li>
+                    </ul>
+                    <div className="callout gradient">
+                        <p><strong>Reminder:</strong> Connect a Web3 wallet on BSC before purchasing.</p>
+                        <Link href="/" className="ghost-btn">Back to Walletverse</Link>
+                    </div>
+                </div>
             </div>
         </div>
     );
